@@ -1,7 +1,5 @@
-import { md5 } from '@takker/md5';
-import { encodeHex } from '@std/encoding';
 import { getInputAsString } from '../../getInput.ts';
-import { memoize } from '../../utils.ts';
+import { md5Hex, memoize } from '../../utils.ts';
 
 export const year = '2016';
 export const day = 'day5';
@@ -27,7 +25,7 @@ const findHashWithLeadingZeros = memoize(
     const leadingZeros = '0'.repeat(zeros);
     let hash = '';
     while (true) {
-      hash = encodeHex(md5(`${input}${i}`));
+      hash = md5Hex(`${input}${i}`);
       if (hash.startsWith(leadingZeros)) {
         break;
       }

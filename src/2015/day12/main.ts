@@ -22,7 +22,6 @@ export const testsPart2 = [
 
 export const input = getInput(`src/${year}/${day}/input.txt`);
 
-// deno-lint-ignore no-explicit-any
 const sum = (obj: any, ignoreRed = false): number => {
   if (typeof obj === 'number') {
     return obj;

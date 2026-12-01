@@ -1,22 +1,16 @@
-const decoder = new TextDecoder('utf-8');
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 export const getInput = (path: string) => {
-  return decoder.decode(Deno.readFileSync(path)).split('\n');
+  return readFileSync(path, 'utf8').split('\n');
 };
 
 export const getInputAsString = (path: string) =>
-  decoder.decode(Deno.readFileSync(path));
+  readFileSync(path, 'utf8');
 
 export const makeDir = (path: string) => {
-  try {
-    Deno.mkdirSync(path);
-  } catch (e) {
-    console.log(e);
-  }
+  mkdirSync(path, { recursive: true });
 };
 
 export const writeToFile = (path: string, data: string) => {
-  const encoder = new TextEncoder();
-  const encodedData = encoder.encode(data);
-  Deno.writeFileSync(path, encodedData);
+  writeFileSync(path, data, 'utf8');
 };

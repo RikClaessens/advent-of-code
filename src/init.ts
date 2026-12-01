@@ -1,5 +1,5 @@
 import { fetchInput, initAoCDay, openBrowser } from './scripts.ts';
 
 initAoCDay();
-fetchInput();
-openBrowser();
+await fetchInput();
+await openBrowser();

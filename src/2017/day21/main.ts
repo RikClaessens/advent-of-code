@@ -1,4 +1,5 @@
-import { assertEquals } from '@std/assert';
+import { deepStrictEqual as assertEquals } from 'node:assert';
+import { test } from 'node:test';
 import { getInput, writeToFile } from '../../getInput.ts';
 
 export const year = '2017';
@@ -127,7 +128,7 @@ export const part1 = (
 
 export const part2 = (input: string[]): number => runIterations(input, 18);
 
-Deno.test('Generating all rotations for each rule', () => {
+test('Generating all rotations for each rule', () => {
   assertEquals(getAllFlipsAndRotations('123/456/789'), [
     '123/456/789',
     '741/852/963',

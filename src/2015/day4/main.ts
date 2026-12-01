@@ -1,6 +1,5 @@
-import { md5 } from '@takker/md5';
-import { encodeHex } from '@std/encoding';
 import { getInputAsString } from '../../getInput.ts';
+import { md5Hex } from '../../utils.ts';
 
 export const year = '2015';
 export const day = 'day4';
@@ -17,7 +16,7 @@ const findHashWithLeadingZeros = (input: string, zeros: number): number => {
   let i = 0;
   const leadingZeros = '0'.repeat(zeros);
   while (true) {
-    const hash = encodeHex(md5(`${input}${i}`));
+    const hash = md5Hex(`${input}${i}`);
     if (hash.startsWith(leadingZeros)) {
       break;
     }

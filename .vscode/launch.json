@@ -10,18 +10,13 @@
       "type": "node",
       "program": "src/test.ts",
       "cwd": "${workspaceFolder}",
-      "env": {},
-      "runtimeExecutable": "${env:HOME}/.deno/bin/deno",
       "runtimeArgs": [
-        "test",
-        "--inspect-brk",
-        "--allow-read",
-        "--allow-write",
-        "--watch",
-        "--",
-        "2025/day1"
+        "--import",
+        "tsx"
       ],
-      "attachSimplePort": 9229
+      "args": [
+        "2025/day1"
+      ]
     }
   ]
 }

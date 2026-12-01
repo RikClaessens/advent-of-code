@@ -1,3 +1,8 @@
+import { createHash } from 'node:crypto';
+
+export const md5Hex = (input: string): string =>
+  createHash('md5').update(input).digest('hex');
+
 export function memoize<Args extends unknown[], Result>(
   func: (...args: Args) => Result,
 ): (...args: Args) => Result {

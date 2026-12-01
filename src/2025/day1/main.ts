@@ -1,29 +1,29 @@
-import { getInput } from "../../getInput.ts";
+import { getInput } from '../../getInput.ts';
 
-export const year = "2025";
-export const day = "day1";
+export const year = '2025';
+export const day = 'day1';
 export const testsPart1 = [
   { input: getInput(`src/${year}/${day}/test.txt`), result: 3 },
 ];
 
 export const testsPart2 = [
   { input: getInput(`src/${year}/${day}/test.txt`), result: 6 },
-  { input: ["L10"], result: 0 }, // simple left
-  { input: ["R10"], result: 0 }, // simple right
-  { input: ["L50"], result: 1 }, // left to 0
-  { input: ["R50"], result: 1 }, // right to 0
-  { input: ["L210"], result: 2 }, // left, cross 0 twice
-  { input: ["R210"], result: 2 }, // right, cross 0 twice
-  { input: ["L250"], result: 3 }, // left to 0, cross 0 twice
-  { input: ["R250"], result: 3 }, // right to 0, cross 0 twice
-  { input: ["L50", "L10"], result: 1 }, // start from 0, simple left
-  { input: ["L50", "R10"], result: 1 }, // start from 0, simple right
-  { input: ["L50", "L100"], result: 2 }, // start from 0, left to 0
-  { input: ["L50", "R100"], result: 2 }, // start from 0, right to 0
-  { input: ["L50", "L210"], result: 3 }, // start from 0, left, cross 0 twice
-  { input: ["L50", "R210"], result: 3 }, // start from 0, right, cross 0 twice
-  { input: ["L50", "L300"], result: 4 }, // start from 0, left to 0, cross 0 twice
-  { input: ["L50", "R300"], result: 4 }, // start from 0, right to 0, cross 0 twice
+  { input: ['L10'], result: 0 }, // simple left
+  { input: ['R10'], result: 0 }, // simple right
+  { input: ['L50'], result: 1 }, // left to 0
+  { input: ['R50'], result: 1 }, // right to 0
+  { input: ['L210'], result: 2 }, // left, cross 0 twice
+  { input: ['R210'], result: 2 }, // right, cross 0 twice
+  { input: ['L250'], result: 3 }, // left to 0, cross 0 twice
+  { input: ['R250'], result: 3 }, // right to 0, cross 0 twice
+  { input: ['L50', 'L10'], result: 1 }, // start from 0, simple left
+  { input: ['L50', 'R10'], result: 1 }, // start from 0, simple right
+  { input: ['L50', 'L100'], result: 2 }, // start from 0, left to 0
+  { input: ['L50', 'R100'], result: 2 }, // start from 0, right to 0
+  { input: ['L50', 'L210'], result: 3 }, // start from 0, left, cross 0 twice
+  { input: ['L50', 'R210'], result: 3 }, // start from 0, right, cross 0 twice
+  { input: ['L50', 'L300'], result: 4 }, // start from 0, left to 0, cross 0 twice
+  { input: ['L50', 'R300'], result: 4 }, // start from 0, right to 0, cross 0 twice
 ];
 
 export const input = getInput(`src/${year}/${day}/input.txt`);
@@ -35,7 +35,7 @@ const doRotations = (input: string[]): [number, number] => {
   let previousDial = 50;
 
   for (const rotation of input) {
-    const direction = rotation[0] === "L" ? -1 : 1;
+    const direction = rotation[0] === 'L' ? -1 : 1;
     const clicks = Number.parseInt(rotation.substring(1));
     dial += direction * clicks;
     const newDial = ((dial % 100) + 100) % 100;

@@ -1,3 +1,3 @@
 import { fetchInput } from './scripts.ts';
 
-fetchInput();
+await fetchInput();

@@ -1,9 +1,10 @@
-const INPUT_FILE =
-  '/Users/rikclaessens/Workspace/rik/advent-of-code-2024/src/day17/input.txt';
+import { readFileSync } from 'node:fs';
+
+const INPUT_FILE = new URL('./input.txt', import.meta.url);
 
 const main = () => {
   const [registerVals, program] =
-    Deno.readTextFileSync(INPUT_FILE).split('\n\n');
+    readFileSync(INPUT_FILE, 'utf8').split('\n\n');
   const instructions =
     program
       .match(/Program: (.*)/)?.[1]

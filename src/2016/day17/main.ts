@@ -1,6 +1,5 @@
-import { md5 } from '@takker/md5';
-import { encodeHex } from '@std/encoding';
 import { getInputAsString } from '../../getInput.ts';
+import { md5Hex } from '../../utils.ts';
 
 export const year = '2016';
 export const day = 'day17';
@@ -35,7 +34,7 @@ const directions: Direction[] = [
 ];
 
 const getNeighbors = (passcode: string) =>
-  encodeHex(md5(passcode))
+  md5Hex(passcode)
     .substring(0, 4)
     .split('')
     .map((c) => ['b', 'c', 'd', 'e', 'f'].includes(c));

@@ -1,6 +1,5 @@
-import { md5 } from '@takker/md5';
-import { encodeHex } from '@std/encoding';
 import { getInputAsString } from '../../getInput.ts';
+import { md5Hex } from '../../utils.ts';
 
 export const year = '2016';
 export const day = 'day14';
@@ -13,7 +12,7 @@ export const input = getInputAsString(`src/${year}/${day}/input.txt`);
 const getHash = (s: string, repeat: number) => {
   let hash = s;
   for (let i = 0; i < repeat; i++) {
-    hash = encodeHex(md5(hash));
+    hash = md5Hex(hash);
   }
   return hash;
 };

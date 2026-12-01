@@ -28,8 +28,7 @@ To run a standalone puzzle script directly, use
 ## All AoC Stars
 
 ```
-[2025]   * / 24*
-[2025] 24* / 24* (AoC++)
+[2026]  2* / 24* (AoC++)
 [2025] 24* / 24* (AoC++)
 [2024] 50* / 50* (AoC++)
 [2023] 50* / 50* (AoC++)

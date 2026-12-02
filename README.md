@@ -13,6 +13,10 @@ complete cookie header (for example, `AOC_SESSION=session=...`). The input
 command creates the puzzle directory if needed. To create a puzzle from the
 template, fetch its input, and open the puzzle page, use `pnpm run init 2026/day01`.
 The runner watches for changes; use `pnpm run aoc:once 2024/day01` to run once.
+It runs both parts on the puzzle input first, then reports each example,
+showing expected and actual values for failures.
+`console.debug` output is hidden for puzzle input runs but shown for examples.
+Failed examples or errors produce a nonzero exit status.
 Run infrastructure tests with `pnpm test` and type-check them with
 `pnpm run check`. npm packages use your pnpm/npm registry configuration,
 including `~/.npmrc`.
